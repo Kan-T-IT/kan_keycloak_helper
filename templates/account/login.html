@@ -1,0 +1,99 @@
+{% extends "account/base.html" %}
+
+{% load i18n %}
+{% load bootstrap_tags %}
+{% load account socialaccount %}
+
+{% block head_title %}{% trans "Log in" %}{% endblock %}
+
+{% block body_outer %}
+  <div class="page-header">
+    <h2>{% trans "Log in to GeoNode" %}</h2>
+  </div>
+<style>
+    .socialaccount_ballot {
+      display: flex;
+      align-content: center;
+    }
+
+    .socialaccount_providers{
+        display: flex;
+        padding:0.5rem 0 0.5rem 0;
+        margin: 0;
+    }
+
+    .socialaccount_providers > ul{
+        padding: 0;
+        margin: 0;
+    }
+
+    .socialaccount_providers a {
+      font-size: 1.5rem;
+    }
+
+    .socialaccount_providers li::marker {
+      content: none;
+    }
+
+    .social-provider-login-title{
+      align-content: center;
+    }
+
+    .socialaccount_providers .form-group {
+      align-content: center;
+      margin: 0 0 0 1rem !important;
+    }
+
+    .socialaccount_providers .form-group > a{
+      font-size: 1rem;
+      padding: .4rem .8rem;
+      border-radius: 15px;
+      background-color: var(--gn-button-primary-bg,#397aab);
+      border-color: var(--gn-button-primary-border-color,#397aab);
+      color: var(--gn-button-primary-color,#fff);
+    }
+
+    .socialaccount_providers .form-group > a:hover{
+      font-size: 1rem;
+      padding: .4rem .8rem;
+      border-radius: 15px;
+      background-color: var(--gn-button-primary-bg,#397aab);
+      border-color: var(--gn-button-primary-border-color,#397aab);
+      color: var(--gn-button-primary-color,#fff);
+    }
+</style>
+<div class="row">
+  <div class="col-md-8">
+    {% get_providers as socialaccount_providers %}
+
+    {% if socialaccount_providers %}
+      <div class="socialaccount_ballot">
+        <!--<p>To log in, proceed with the following link:</p>-->
+
+        <ul class="socialaccount_providers">
+          <div class="social-provider-login-title">{% trans "To log in, proceed with the following link:" %}</div>
+          {% include "socialaccount/snippets/provider_list.html" with process="login" %}
+        </ul>
+      </div>
+
+      {% include "socialaccount/snippets/login_extra.html" %}
+
+    {% else %}
+        <p>{% blocktrans %}If you have not created an account yet, then please
+        <a href="{{ signup_url }}">sign up</a> first.{% endblocktrans %}</p>
+
+        <form role="form" method="POST" action="{% url 'account_login' %}" autocapitalize="off" {% if form.is_multipart %} enctype="multipart/form-data"{% endif %}>
+        {% csrf_token %}
+        {{ form|as_bootstrap }}
+        {% if redirect_field_value %}
+            <input type="hidden" name="{{ redirect_field_name }}" value="{{ redirect_field_value }}" />
+        {% endif %}
+        <div class="form-group">
+            <p><a href="{% url 'account_reset_password' %}">{% trans "Forgot Password?" %}</a></p>
+        </div>
+        <button class="btn btn-primary" type="submit">{% trans "Sign In" %}</button>
+        </form>
+    {% endif %}
+  </div>
+</div>
+{% endblock body_outer %}

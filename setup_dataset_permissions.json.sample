@@ -1,0 +1,16 @@
+[
+  {
+    "viewer": "viewer_user_or_group",
+    "editor": "editor_user_or_group",
+    "manager": "manager_user_or_group",
+    "owner": "owner_user_or_group",
+    "table_name": "dataset_1"
+  },
+  {
+    "viewer": "another_viewer_user_or_group",
+    "editor": "other_editor_user_or_group",
+    "manager": "other_manager_user_or_group",
+    "owner": "other_owner_user_or_group",
+    "table_name": "dataset_2"
+  }
+]

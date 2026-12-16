@@ -1,0 +1,47 @@
+{% extends "admin/login.html" %}
+{% block content %}
+{{ block.super }}
+<style>
+    .keycloak-login {
+        margin-top: 4rem !important;
+    }
+
+    .keycloak-login .grp-module-login {
+        padding: 1rem;
+        display: flex;
+        align-content: center;
+    }
+
+    .keycloak-login span {
+        margin-right: auto;
+        color: #ffffff;
+        font-size: 1.25rem;
+        align-content: center;
+    }
+
+    .keycloak-login a {
+        width: 170px;
+        font-size: 1.25rem;
+        text-align: center;
+        font-weight: 400;
+    }
+</style>
+
+{% load socialaccount %}
+{% get_providers as social_providers %}
+{% for provider in social_providers %}
+    {% if provider.name|lower == "keycloak" %}
+    <div class="keycloak-login g-d-c g-d-10 g-centered">
+        <div class="grp-module grp-module-login">
+            <span class="grp-current-page">Or sign in with:</span>
+            <a href="{% provider_login_url provider.id %}"class="grp-button grp-default">Keycloak</a>
+        </div>
+    </div>
+    {% endif %}
+{% empty %}
+    <p style="color: red; text-align: center; margin-top: 20px;">
+        Keycloak authentication is not available at the moment.
+    </p>
+{% endfor %}
+
+{% endblock %}
